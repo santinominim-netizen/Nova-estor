@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>NOVA STORE | Tecnología y gaming</title>
+<style>
+:root{--ink:#111827;--muted:#667085;--line:#e8eaf0;--purple:#6d4aff;--bg:#f7f8fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.top{background:#101322;color:#d7d9e4;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.3px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:22px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--purple)}
+.search{flex:1;display:flex;background:#f4f5f9;border:1px solid #eceef4;border-radius:12px;overflow:hidden}
+.search input{width:100%;border:0;background:transparent;padding:13px 15px;outline:none;font-size:14px}
+.search button,.cartbtn{border:0;background:var(--purple);color:white;padding:0 17px;font-weight:700;cursor:pointer}
+.cartbtn{border-radius:11px;padding:12px 16px;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:25px 22px 60px}
+.hero{border-radius:22px;overflow:hidden;background:linear-gradient(110deg,#16162c,#31216b 58%,#7c4dff);color:white;padding:45px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:260px}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#c7baff}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.03;letter-spacing:-2px;margin:12px 0}.hero p{color:#e0dcff;max-width:430px;line-height:1.6}.hero .cta{display:inline-block;margin-top:10px;background:#fff;color:#28175f;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none}
+.heroart{font-size:110px;text-align:center;filter:drop-shadow(0 20px 18px #0005);transform:rotate(-8deg)}
+.notice{margin:16px 0 24px;padding:11px 14px;background:#fff8e8;border:1px solid #f4dfad;color:#76520c;border-radius:10px;font-size:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 16px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:24px;letter-spacing:-.7px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:99px;cursor:pointer;color:#51596a;font-weight:650;font-size:12px}.filter.active{background:#21164c;color:white;border-color:#21164c}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;transition:.2s;min-width:0}.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #18204412}.photo{height:175px;border-radius:11px;background:#f3f4f8;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.tag{display:inline-block;margin:12px 0 5px;color:#6d4aff;background:#f1edff;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:800}.product h3{font-size:14px;margin:4px 0 7px;min-height:36px}.desc{font-size:11px;color:var(--muted);margin:0 0 12px}.priceRow{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:20px;font-weight:900;letter-spacing:-.7px}.old{font-size:11px;color:#98a0ad;text-decoration:line-through;margin-left:5px}.add{border:0;background:#17182a;color:white;border-radius:9px;padding:10px 11px;font-size:11px;font-weight:800;cursor:pointer}.add:hover{background:var(--purple)}
+footer{background:#111322;color:#bfc2d0;padding:30px 22px;text-align:center;font-size:12px}footer b{color:white}
+.drawerback{display:none;position:fixed;inset:0;background:#0007;z-index:9}.drawer{position:absolute;right:0;top:0;height:100%;width:min(390px,92vw);background:white;padding:22px;overflow:auto}.drawerback.open{display:block}.drawerhead{display:flex;justify-content:space-between;align-items:center}.drawerhead h2{margin:0}.close{border:0;background:#eee;border-radius:8px;padding:8px 11px;cursor:pointer}.cartitem{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}.cartitem small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;margin:20px 0}.checkout{width:100%;border:0;background:var(--purple);color:white;border-radius:10px;padding:14px;font-weight:800;cursor:pointer}.empty{color:var(--muted);text-align:center;padding:40px 10px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:30px;grid-template-columns:1fr .55fr}.heroart{font-size:78px}}
+@media(max-width:560px){.nav{padding:12px;gap:9px;flex-wrap:wrap}.logo{font-size:19px}.search{order:3;flex-basis:100%}.cartbtn{margin-left:auto;padding:10px 12px}main{padding:16px 12px 40px}.hero{padding:25px 20px;min-height:220px;grid-template-columns:1fr .35fr}.heroart{font-size:48px}.hero h1{font-size:34px}.hero p{font-size:13px}.grid{gap:9px}.product{padding:8px}.photo{height:130px}.product h3{font-size:12px}.price{font-size:17px}.add{padding:9px 8px}.toolbar h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="top">NOVA STORE · TECNOLOGÍA, GAMING Y ACCESORIOS</div>
+<header><div class="nav"><div class="logo">NOVA<span>.</span>STORE</div><label class="search"><input id="search" placeholder="Buscar celulares, consolas, auriculares..." aria-label="Buscar productos"><button type="button" onclick="render()">⌕</button></label><button class="cartbtn" onclick="openCart()">🛒 Carrito <span id="count">0</span></button></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">NUEVA TEMPORADA · NOVA TECH</div><h1>La tecnología<br>que te mueve.</h1><p>Explorá celulares, gaming y accesorios en una tienda de demostración con estilo premium.</p><a class="cta" href="#catalogo">Explorar productos ↓</a></div><div class="heroart">📱🎧</div></section>
+<div class="notice">Tienda de demostración: los precios, promociones y disponibilidad son ficticios. No se realizan pagos ni pedidos reales.</div>
+<section id="catalogo"><div class="toolbar"><h2>Productos destacados</h2><div class="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Celulares">Celulares</button><button class="filter" data-cat="Gaming">Gaming</button><button class="filter" data-cat="Computación">Computación</button><button class="filter" data-cat="Accesorios">Accesorios</button></div></div><div class="grid" id="grid"></div></section>
+</main>
+<footer><b>NOVA STORE</b><p>Proyecto demostrativo de diseño web · No afiliado a las marcas exhibidas.</p>© 2026 NOVA STORE</footer>
+<div class="drawerback" id="back" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Tu carrito</h2><button class="close" onclick="closeCart()">Cerrar ✕</button></div><div id="items"></div><div class="total"><span>Total</span><span id="total">$0</span></div><button class="checkout" onclick="alert('¡Esto es una demostración! No se procesan pagos.')">Finalizar compra (demo)</button></aside></div>
+<script>
+const products=[
+{id:1,name:'iPhone 18 Pro Max',cat:'Celulares',price:400,old:499,tag:'DESTACADO',desc:'Smartphone · 256 GB · precio demo',img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=700&q=85'},
+{id:2,name:'Samsung Galaxy S26 Ultra',cat:'Celulares',price:899,old:999,tag:'TOP VENTAS',desc:'Smartphone · pantalla AMOLED',img:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=700&q=85'},
+{id:3,name:'PlayStation 5',cat:'Gaming',price:450,old:499,tag:'GAMING',desc:'Consola · entretenimiento',img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=700&q=85'},
+{id:4,name:'MacBook Pro',cat:'Computación',price:1299,old:1499,tag:'PRO',desc:'Notebook · productividad y creación',img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=85'},
+{id:5,name:'Auriculares Sony',cat:'Accesorios',price:199,old:249,tag:'AUDIO',desc:'Auriculares inalámbricos',img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85'},
+{id:6,name:'Nintendo Switch',cat:'Gaming',price:299,old:349,tag:'GAMING',desc:'Consola portátil híbrida',img:'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=700&q=85'},
+{id:7,name:'iPad Pro',cat:'Computación',price:799,old:899,tag:'CREATIVIDAD',desc:'Tablet · estudio y diseño',img:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=85'},
+{id:8,name:'Smartwatch',cat:'Accesorios',price:149,old:179,tag:'SMART',desc:'Reloj inteligente',img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85'}
+];
+let category='Todos',cart={};
+const money=n=>'$'+n.toLocaleString('en-US');
+function render(){const q=document.getElementById('search').value.toLowerCase();const list=products.filter(p=>(category==='Todos'||p.cat===category)&&(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(q));document.getElementById('grid').innerHTML=list.map(p=>'<article class="product"><div class="photo"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" onerror="this.style.display=\'none\'"></div><span class="tag">'+p.tag+'</span><h3>'+p.name+'</h3><p class="desc">'+p.desc+'</p><div class="priceRow"><div><span class="price">'+money(p.price)+'</span><span class="old">'+money(p.old)+'</span></div><button class="add" onclick="add('+p.id+')">Agregar +</button></div></article>').join('')||'<p>No encontramos productos.</p>'}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;render()}));
+document.getElementById('search').addEventListener('input',render);
+function add(id){cart[id]=(cart[id]||0)+1;update();}function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];update()}
+function update(){const n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('count').textContent=n;const chosen=products.filter(p=>cart[p.id]);document.getElementById('items').innerHTML=chosen.length?chosen.map(p=>'<div class="cartitem"><div><b>'+p.name+'</b><small>'+money(p.price)+' · '+money(p.price*cart[p.id])+' total</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button>'+cart[p.id]+'<button onclick="change('+p.id+',1)">+</button></div></div>').join(''):'<div class="empty">Tu carrito está vacío.<br>¡Agregá algún producto!</div>';document.getElementById('total').textContent=money(chosen.reduce((s,p)=>s+p.price*cart[p.id],0))}
+function openCart(){document.getElementById('back').classList.add('open')}function closeCart(){document.getElementById('back').classList.remove('open')}
+render();update();
+</script>
+</body></html>
