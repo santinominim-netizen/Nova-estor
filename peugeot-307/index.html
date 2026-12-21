@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10131b">
+<title>Peugeot 307 · Experiencia 3D</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1119;--panel:#171e2a;--line:#2b3545;--accent:#a78bfa;--muted:#a9b4c4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#263246 0,#101722 48%,#090d14 100%);color:#f5f7fb;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:18px clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;background:#0b1019aa}
+.brand{font-weight:850;letter-spacing:.08em}.brand span{color:var(--accent)}.sub{font-size:11px;color:var(--muted);letter-spacing:.16em;margin-top:4px}
+main{max-width:1180px;margin:auto;padding:24px 18px 44px}.intro{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:16px}.eyebrow{font-size:11px;color:var(--accent);letter-spacing:.2em;font-weight:800}.intro h1{font-size:clamp(27px,5vw,46px);letter-spacing:-.045em;margin:7px 0 4px}.intro p{color:var(--muted);margin:0;font-size:13px}
+.stage{height:min(62vh,570px);min-height:340px;position:relative;border:1px solid #ffffff16;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#35445a 0,#1b2635 35%,#111925 72%);box-shadow:0 25px 80px #0006}
+#scene{position:absolute;inset:0}#scene canvas{width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;left:16px;top:14px;background:#0a101ac9;border:1px solid #ffffff1b;padding:8px 11px;border-radius:99px;font-size:11px;color:#d7dfeb;pointer-events:none}
+.mode{position:absolute;right:14px;top:14px;background:#0a101ac9;border:1px solid #ffffff20;border-radius:12px;padding:5px;display:flex;gap:5px}
+button{font:inherit;cursor:pointer}.mode button,.actions button{border:0;border-radius:9px;padding:10px 14px;color:#dbe4f0;background:transparent;font-size:12px;font-weight:750}.mode button.active{background:var(--accent);color:#171323}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{background:#1b2533;border:1px solid var(--line)}.actions button:active{transform:scale(.98)}
+.info{color:var(--muted);font-size:11px}.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}.spec{background:#151d29;border:1px solid #ffffff12;border-radius:13px;padding:14px}.spec b{display:block;font-size:13px}.spec span{font-size:11px;color:var(--muted);display:block;margin-top:5px}
+footer{text-align:center;color:#7f8b9c;font-size:11px;padding:25px 12px 35px}
+@media(max-width:650px){header{padding:14px 16px}.intro{display:block}.intro p{line-height:1.5}.stage{height:55vh;min-height:330px}.mode{top:auto;right:10px;bottom:10px}.hint{top:10px;left:10px}.specs{grid-template-columns:repeat(2,1fr)}.bottom{align-items:flex-start}.info{width:100%}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">PEUGEOT <span>307</span></div><div class="sub">EXPERIENCIA INTERACTIVA 3D</div></div><div class="sub">EXPLORACIÓN DIGITAL</div></header>
+<main>
+<section class="intro"><div><div class="eyebrow">UN CLÁSICO PARA EXPLORAR</div><h1>Peugeot 307 <span style="color:#a78bfa">3D</span></h1><p>Explorá el exterior y el interior. Arrastrá para girar y usá dos dedos para acercar.</p></div></section>
+<section class="stage"><div id="scene" aria-label="Modelo 3D interactivo del Peugeot 307"></div><div class="hint" id="hint">↔ Arrastrá para girar · Pellizcá para zoom</div><div class="mode"><button id="outside" class="active">Exterior</button><button id="inside">Interior</button></div></section>
+<div class="bottom"><div class="actions"><button id="front">Frente</button><button id="side">Lateral</button><button id="rear">Parte trasera</button><button id="reset">Vista inicial</button></div><div class="info" id="status">Vista exterior · modelo ilustrativo 3D</div></div>
+<section class="specs"><div class="spec"><b>Carrocería</b><span>Hatchback de 5 puertas</span></div><div class="spec"><b>Diseño</b><span>Generación 307 · estilo original</span></div><div class="spec"><b>Exploración</b><span>Rotación y zoom táctil</span></div><div class="spec"><b>Interior</b><span>Tablero, volante y asientos</span></div></section>
+</main>
+<footer>Modelo 3D esquemático creado con fines demostrativos. No es un escaneo ni una réplica técnica oficial de Peugeot.</footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const mount=document.getElementById('scene');
+const scene=new THREE.Scene();scene.background=null;
+const camera=new THREE.PerspectiveCamera(38,mount.clientWidth/mount.clientHeight,.1,100);camera.position.set(6,3.3,6);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(mount.clientWidth,mount.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe7efff,0x39465a,2.1));
+const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(4,8,5);key.castShadow=true;scene.add(key);
+const rimLight=new THREE.DirectionalLight(0x9f8bff,1.4);rimLight.position.set(-5,3,-4);scene.add(rimLight);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshStandardMaterial({color:0x1c2735,roughness:.88}));floor.rotation.x=-Math.PI/2;floor.position.y=-.03;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(16,32,0x536176,0x344153);grid.position.y=-.015;scene.add(grid);
+const car=new THREE.Group();scene.add(car);
+const interior=new THREE.Group();car.add(interior);
+const paint=new THREE.MeshStandardMaterial({color:0x9da8b5,metalness:.78,roughness:.25});
+const darkPaint=new THREE.MeshStandardMaterial({color:0x252d39,metalness:.45,roughness:.34});
+const glass=new THREE.MeshPhysicalMaterial({color:0x182c3e,metalness:.25,roughness:.12,transparent:true,opacity:.68});
+const rubber=new THREE.MeshStandardMaterial({color:0x11151b,roughness:.92});
+const alloy=new THREE.MeshStandardMaterial({color:0xbfc8d3,metalness:.85,roughness:.22});
+const lamp=new THREE.MeshStandardMaterial({color:0xe8f0ff,emissive:0x7c91b0,emissiveIntensity:.6});
+function box(parent,w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function shapeMesh(parent,pts,depth,mat,z=0){const s=new THREE.Shape();s.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>s.lineTo(p[0],p[1]));s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.045,bevelThickness:.035});const m=new THREE.Mesh(g,mat);m.position.z=z-depth/2;m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+// Silueta lateral: trompa a la derecha, cola a la izquierda.
+const profile=[[-2.18,.55],[-2.18,1.04],[-1.72,1.22],[-1.22,1.92],[-.78,2.02],[.58,1.98],[1.12,1.62],[1.48,1.25],[2.12,1.12],[2.18,.62],[1.85,.53],[-1.85,.53]];
+shapeMesh(car,profile,1.72,paint,0);
+box(car,4.05,.13,1.68,darkPaint,0,.55,0);
+box(car,3.8,.12,1.65,darkPaint,0,1.0,0);
+for(const x of [-1.28,1.25]){
+ const wheel=new THREE.Group();wheel.position.set(x,.56,.9);car.add(wheel);
+ const tire=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.22,40),rubber);tire.rotation.x=Math.PI/2;tire.castShadow=true;wheel.add(tire);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.235,32),alloy);hub.rotation.x=Math.PI/2;wheel.add(hub);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.245,24),darkPaint);cap.rotation.x=Math.PI/2;wheel.add(cap);
+ for(let i=0;i<5;i++){const spoke=box(wheel,.045,.29,.025,alloy,0,0,0);spoke.rotation.z=i*Math.PI*2/5;spoke.position.set(Math.sin(i*Math.PI*2/5)*.14,Math.cos(i*Math.PI*2/5)*.14,0)}
+}
+// Cristales laterales, parabrisas y luneta simplificados.
+const sideGlass=[[-1.55,1.29],[-1.13,1.82],[-.72,1.88],[-.72,1.3]];
+shapeMesh(car,sideGlass,.018,glass,.875);
+shapeMesh(car,[[-.62,1.3],[-.62,1.88],[.48,1.84],[1.02,1.55],[1.22,1.3]],.018,glass,.875);
+shapeMesh(car,sideGlass,.018,glass,-.875);
+shapeMesh(car,[[-.62,1.3],[-.62,1.88],[.48,1.84],[1.02,1.55],[1.22,1.3]],.018,glass,-.875);
+const windshield=new THREE.Mesh(new THREE.BoxGeometry(.12,.53,1.48),glass);windshield.position.set(.86,1.56,0);windshield.rotation.z=-.55;car.add(windshield);
+const rearGlass=new THREE.Mesh(new THREE.BoxGeometry(.1,.48,1.48),glass);rearGlass.position.set(-1.48,1.57,0);rearGlass.rotation.z=.58;car.add(rearGlass);
+// Puertas, manijas, espejos, luces y paragolpes.
+for(const z of [-.89,.89]){for(const x of [-.45,.48]){box(car,.018,.65,.018,darkPaint,x,1.03,z)}box(car,.18,.055,.05,alloy,.25,1.2,z);const mirror=box(car,.2,.13,.2,paint,1.0,1.42,z*1.12);mirror.rotation.z=-.15}
+box(car,.14,.24,1.25,darkPaint,2.14,.72,0);box(car,.1,.22,1.3,darkPaint,-2.16,.72,0);
+for(const z of [-.48,.48]){const h=box(car,.12,.16,.36,lamp,2.12,1.02,z);h.rotation.z=-.18;box(car,.1,.2,.25,new THREE.MeshStandardMaterial({color:0x9b2631,emissive:0x4b0710}),-2.13,.98,z)}
+box(car,.08,.06,1.2,alloy,2.2,.72,0);
+// Interior components: seats, dashboard, steering wheel and console.
+const cabin=new THREE.Group();interior.add(cabin);
+box(cabin,2.7,.12,1.42,new THREE.MeshStandardMaterial({color:0x242a32,roughness:.8}),-.05,.77,0);
+box(cabin,1.3,.2,1.48,darkPaint,.55,1.15,0);
+box(cabin,.8,.17,1.35,darkPaint,.7,1.27,0);
+box(cabin,.16,.48,1.2,darkPaint,1.0,1.45,0);
+for(const z of [-.48,.48]){
+ const seat=box(cabin,.52,.62,.5,new THREE.MeshStandardMaterial({color:0x303844,roughness:.9}),-.45,1.08,z);seat.rotation.z=-.08;
+ const head=box(cabin,.32,.22,.4,darkPaint,-.52,1.52,z);
+ const rearSeat=box(cabin,.48,.48,.55,darkPaint,-1.5,1.0,z);rearSeat.rotation.z=.08;
+}
+const steering=new THREE.Mesh(new THREE.TorusGeometry(.27,.035,12,40),alloy);steering.position.set(.57,1.48,-.48);steering.rotation.y=Math.PI/2;steering.rotation.z=-.15;cabin.add(steering);
+box(cabin,.12,.12,.12,darkPaint,.58,1.48,-.48);
+box(cabin,.34,.2,.4,new THREE.MeshStandardMaterial({color:0x111821}),.3,1.4,0);
+for(let i=0;i<3;i++){const gauge=new THREE.Mesh(new THREE.CircleGeometry(.055,24),lamp);gauge.position.set(.39+i*.1,1.48,-.22);cabin.add(gauge)}
+box(cabin,.28,.24,.34,darkPaint,-.05,1.1,0);
+for(const z of [-.68,.68])box(cabin,.1,.28,.08,alloy,-.4,1.4,z);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(1.48,.09,1.65),paint);roof.position.set(-.08,1.99,0);car.add(roof);
+const orbit={theta:Math.PI/4,phi:1.18,radius:7.2,target:new THREE.Vector3(0,1,0)};
+let mode='outside',drag=false,lastX=0,lastY=0,pinch=0;
+function placeCamera(){const t=orbit.theta,p=orbit.phi,r=orbit.radius;camera.position.set(orbit.target.x+r*Math.sin(p)*Math.sin(t),orbit.target.y+r*Math.cos(p),orbit.target.z+r*Math.sin(p)*Math.cos(t));camera.lookAt(orbit.target)}
+function setMode(m){mode=m;document.getElementById('outside').classList.toggle('active',m==='outside');document.getElementById('inside').classList.toggle('active',m==='inside');car.visible=m==='outside';interior.visible=m==='inside';if(m==='inside'){car.visible=true;car.children.forEach(c=>{if(c!==interior)c.visible=false});interior.visible=true;orbit.target.set(.05,1.2,0);orbit.theta=0;orbit.phi=1.42;orbit.radius=2.35;document.getElementById('status').textContent='Vista interior · tablero, volante y asientos'}else{car.children.forEach(c=>c.visible=true);interior.visible=false;orbit.target.set(0,1,0);orbit.theta=Math.PI/4;orbit.phi=1.18;orbit.radius=7.2;document.getElementById('status').textContent='Vista exterior · modelo ilustrativo 3D'}placeCamera()}
+document.getElementById('outside').onclick=()=>setMode('outside');document.getElementById('inside').onclick=()=>setMode('inside');
+document.getElementById('front').onclick=()=>{setMode('outside');orbit.theta=Math.PI/2;placeCamera()};
+document.getElementById('side').onclick=()=>{setMode('outside');orbit.theta=0;placeCamera()};
+document.getElementById('rear').onclick=()=>{setMode('outside');orbit.theta=-Math.PI/2;placeCamera()};
+document.getElementById('reset').onclick=()=>setMode('outside');
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;orbit.theta-=(e.clientX-lastX)*.009;orbit.phi=Math.max(.35,Math.min(1.5,orbit.phi+(e.clientY-lastY)*.008));lastX=e.clientX;lastY=e.clientY;placeCamera()});
+renderer.domElement.addEventListener('pointerup',()=>drag=false);renderer.domElement.addEventListener('pointercancel',()=>drag=false);
+renderer.domElement.addEventListener('wheel',e=>{orbit.radius=Math.max(1.6,Math.min(12,orbit.radius+e.deltaY*.008));placeCamera()},{passive:true});
+renderer.domElement.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)},{passive:true});
+renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch){orbit.radius=Math.max(1.6,Math.min(12,orbit.radius+(pinch-d)*.018));placeCamera()}pinch=d}},{passive:true});
+function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}placeCamera();animate();
+new ResizeObserver(()=>{camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix();renderer.setSize(mount.clientWidth,mount.clientHeight)}).observe(mount);
+</script>
+</body>
+</html>
